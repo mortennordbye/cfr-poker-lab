@@ -140,7 +140,7 @@ function parseSizes(v, def) {
   const out = [];
   for (let x of arr) {
     if (x === undefined || x === null || x === '') continue;
-    x = String(x).trim().toLowerCase().replace('%', '');
+    x = String(x).trim().toLowerCase().replace(/%/g, '');
     if (x === 'allin' || x === 'a' || x === 'all-in') { out.push('allin'); continue; }
     const n = Number(x.replace(/x$/, ''));
     if (Number.isFinite(n) && n > 0) out.push(n);

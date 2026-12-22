@@ -2,7 +2,7 @@
 
 # ---- Stage 1: build the Rust postflop engine ----
 # Same Debian release (trixie) as the runtime stage, so the binary's glibc matches.
-FROM rust:1-slim-trixie AS rust-build
+FROM rust:1-slim-trixie@sha256:bdf548b9314415469f081d13981d641e7720fb716ca288af2006993cdf8fd819 AS rust-build
 WORKDIR /build
 COPY engines/postflop/rs/Cargo.toml engines/postflop/rs/Cargo.lock ./
 COPY engines/postflop/rs/src ./src
@@ -13,11 +13,15 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry \
  && cp target/release/postflop-engine /postflop-engine
 
 # ---- Stage 2: runtime (Node only, no Rust toolchain) ----
-FROM node:26-trixie-slim
+FROM node:26-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e
 LABEL org.opencontainers.image.title="cfr-poker-lab" \
       org.opencontainers.image.description="Local poker study tool: CFR solvers and a strategy browser" \
       org.opencontainers.image.source="https://github.com/mortennordbye/cfr-poker-lab" \
       org.opencontainers.image.licenses="AGPL-3.0-or-later"
+
+# The runtime only runs `node`. npm's bundled dependencies carry advisories.
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
+  /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack
 
 WORKDIR /app
 COPY server.js idle.js CONTRACT.md ./
