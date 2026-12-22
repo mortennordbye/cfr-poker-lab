@@ -7,7 +7,7 @@ Only the latest commit on `main` is supported. This project has no versioned rel
 ## Reporting a Vulnerability
 
 Please do not report security vulnerabilities through public GitHub issues.
-Use the "Report a vulnerability" button under this repository's **Security** tab
+Use the ["Report a vulnerability"](https://github.com/mortennordbye/cfr-poker-lab/security/advisories/new) button under this repository's **Security** tab
 (private vulnerability reporting is enabled). You will receive an acknowledgement
 within 48 hours.
 
