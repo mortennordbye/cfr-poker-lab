@@ -2,7 +2,7 @@
 
 # ---- Stage 1: build the Rust postflop engine ----
 # Same Debian release (trixie) as the runtime stage, so the binary's glibc matches.
-FROM rust:1-slim-trixie@sha256:bdf548b9314415469f081d13981d641e7720fb716ca288af2006993cdf8fd819 AS rust-build
+FROM rust:1-slim-trixie@sha256:80ef3a39857119e38e07dec5b547e64e0834a0454a94786fd3b4addf82d18f97 AS rust-build
 WORKDIR /build
 COPY engines/postflop/rs/Cargo.toml engines/postflop/rs/Cargo.lock ./
 COPY engines/postflop/rs/src ./src
